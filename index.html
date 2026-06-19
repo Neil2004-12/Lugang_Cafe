@@ -1,0 +1,1665 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fine Thai Cuisine - Authentic Thai Food</title>
+    <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: { primary: "#B22222", secondary: "#FFD700" },
+            borderRadius: {
+              none: "0px",
+              sm: "4px",
+              DEFAULT: "8px",
+              md: "12px",
+              lg: "16px",
+              xl: "20px",
+              "2xl": "24px",
+              "3xl": "32px",
+              full: "9999px",
+              button: "8px",
+            },
+          },
+        },
+      };
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css"
+    />
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body class="bg-gray-50">
+    <!-- Navigation Bar -->
+    <nav class="bg-white shadow-md fixed top-0 left-0 right-0 z-50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between h-16">
+          <div class="flex items-center">
+            <div class="flex-shrink-0 flex items-center">
+              <span class="font-['Pacifico'] text-primary text-2xl">Lugang Cafe</span>
+            </div>
+          </div>
+          <div class="hidden md:flex items-center space-x-8">
+            <a
+              href="#"
+              class="text-gray-700 hover:text-primary px-3 py-2 text-sm font-medium"
+              >Order</a
+            >
+            <a
+              href="#"
+              class="text-gray-700 hover:text-primary px-3 py-2 text-sm font-medium"
+              >Popular</a
+            >
+            <a
+              href="#"
+              class="text-gray-700 hover:text-primary px-3 py-2 text-sm font-medium"
+              >About Us</a
+            >
+            <a
+              href="#"
+              class="text-gray-700 hover:text-primary px-3 py-2 text-sm font-medium"
+              >Contact</a
+            >
+          </div>
+          <div class="flex items-center md:hidden">
+            <button
+              type="button"
+              class="text-gray-700 hover:text-primary focus:outline-none"
+            >
+              <div class="w-6 h-6 flex items-center justify-center">
+                <i class="ri-menu-line ri-lg"></i>
+              </div>
+            </button>
+          </div>
+        </div>
+      </div>
+    </nav>
+    <!-- Hero Section -->
+    <div class="relative pt-16">
+      <div class="absolute inset-0 bg-black opacity-60 z-10"></div>
+      <div
+        class="relative w-full h-[600px] bg-cover bg-center z-0"
+        style="background-image: url('https://d1ef7ke0x2i9g8.cloudfront.net/directories-hong-kong/Lugang-Cafe-Banner_2023-10-05-085732_nsaz.jpg');"
+      ></div>
+      <div class="absolute top-0 left-0 w-full h-full flex items-center z-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+          <div class="flex flex-col items-start max-w-2xl">
+            <div class="mb-4">
+              <img
+                src="https://htcg.com.ph/wp-content/uploads/2018/01/logo_lugang.png"
+                alt="Thai Temple Logo"
+                class="h-24"
+              />
+            </div>
+            <h1 class="text-4xl font-bold text-white mb-2">
+              Fine Taiwanese Cuisine
+            </h1>
+            <p class="text-xl text-white mb-2">SM City North Edsa, Manila</p>
+            <p class="text-lg text-white mb-8">
+              Discover the amazing taste of Taiwan right here!
+            </p>
+            <div class="flex space-x-10">
+              <div class="relative">
+                <select class="bg-white text-primary px-6 py-3 rounded-button font-large hover:bg-gray-100 whitespace-nowrap">
+                  <option value="" disabled selected>What table are you in?</option>
+                  <option value="1">1</option>
+                  <option value="2">2</option>
+                  <option value="3">3</option>
+                  <option value="4">4</option>
+                  <option value="5">5</option>
+                  <option value="6">6</option>
+                  <option value="7">7</option>
+                  <option value="8">8</option>
+                  <option value="9">9</option>
+                  <option value="10">10</option>
+                </select>
+              </div>
+              <button
+                id="orderNowBtn"
+                class="bg-primary text-white px-6 py-3 rounded-button font-medium hover:bg-red-700 whitespace-nowrap"
+              >
+                Order Now
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Featured Menu Section -->
+    <div class="thai-pattern py-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="text-3xl font-bold text-white text-center mb-12">
+          Our Popular Dishes
+        </h2>
+        <div class="flex space-x-6 overflow-x-auto pb-6">
+          <!-- Menu Card 1 -->
+          <div
+            class="menu-card bg-white rounded-lg shadow-lg flex-shrink-0 w-72"
+          >
+            <img
+              src="https://yummy-poc-bucket-imgs-files.s3.amazonaws.com/uploads/2020/01/lugang-cafe-feast-all-you-can-promo-extended-2.jpg"
+              alt="Steamed Pork Xia long Bao"
+              class="w-full h-48 object-cover rounded-t-lg"
+            />
+            <div class="p-4">
+              <h3 class="text-lg font-semibold">Steamed Pork Xia long Bao</h3>
+              <p class="text-primary font-bold">P 298.00</p>
+              <p class="text-gray-600 text-sm mt-2 h-20">
+                Steamed dumplings filled with juicy pork and savory broth, served hot and fresh.
+              </p>
+              <button
+                class="mt-2 bg-primary text-white w-full py-2 rounded-button hover:bg-red-700 whitespace-nowrap"
+              >
+                Order Now
+              </button>
+            </div>
+          </div>
+          <!-- Menu Card 2 -->
+          <div
+            class="menu-card bg-white rounded-lg shadow-lg flex-shrink-0 w-72"
+          >
+            <img
+              src="https://www.recipetineats.com/wp-content/uploads/2021/04/Slow-Roasted-Crispy-Pork-Belly_0.jpg    "
+              alt="Roasted Pork Belly"
+              class="w-full h-48 object-cover rounded-t-lg"
+            />
+            <div class="p-4">
+              <h3 class="text-lg font-semibold">Roasted Pork Belly</h3>
+              <p class="text-primary font-bold">P 428.00</p>
+              <p class="text-gray-600 text-sm mt-2 h-20">
+                Crispy skin with tender, juicy meat, slow-roasted for rich, savory flavor.
+              </p>
+              <button
+                class="mt-2 bg-primary text-white w-full py-2 rounded-button hover:bg-red-700 whitespace-nowrap"
+              >
+              Order Now
+              </button>
+            </div>
+          </div>
+          <!-- Menu Card 3 -->
+          <div
+            class="menu-card bg-white rounded-lg shadow-lg flex-shrink-0 w-72"
+          >
+            <img
+              src="https://cdn.asiatatler.com/asiatatler/i/ph/2020/02/14144503-mango-supreme_article_1333x2000.jpg"
+              alt="Mango Supreme"
+              class="w-full h-48 object-cover rounded-t-lg"
+            />
+            <div class="p-4">
+              <h3 class="text-lg font-semibold">Mango Supreme</h3>
+              <p class="text-primary font-bold">P 288.00</p>
+              <p class="text-gray-600 text-sm mt-2 h-20">
+                Refreshing shaved ice topped with fresh mango, mango ice cream, and sweet mango syrup.
+              </p>
+              <button
+                class="mt-2 bg-primary text-white w-full py-2 rounded-button hover:bg-red-700 whitespace-nowrap"
+              >
+              Order Now
+              </button>
+            </div>
+          </div>
+          <!-- Menu Card 4 -->
+          <div
+            class="menu-card bg-white rounded-lg shadow-lg flex-shrink-0 w-72"
+          >
+            <img
+              src="https://tastycooking.recipes/.netlify/images?url=/images/hainanese-sweet-and-sour-fish-fillet.jpg"
+              alt="Sweet and Sour Fish Fillet"
+              class="w-full h-48 object-cover rounded-t-lg"
+            />
+            <div class="p-4">
+              <h3 class="text-lg font-semibold">Sweet and Sour Fish Fillet</h3>
+              <p class="text-primary font-bold">P 428.00</p>
+              <p class="text-gray-600 text-sm mt-2 h-20">
+                Crispy fish fillets tossed in tangy sweet and sour
+                 sauce with bell peppers and pineapple.
+              </p>
+              <button
+                class="mt-2 bg-primary text-white w-full py-2 rounded-button hover:bg-red-700 whitespace-nowrap"
+              >
+              Order Now
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- About Section -->
+    <div class="py-16 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row items-center">
+          <div class="md:w-1/2 mb-8 md:mb-0 md:pr-8">
+            <h2 class="text-3xl font-bold text-gray-900 mb-4">
+              Experience Authentic Taiwanese Flavors
+            </h2>
+            <p class="text-gray-600 mb-6">
+              At Fine Taiwanese Cuisine, we bring the vibrant flavors of Taiwan to
+              SM City North Edsa, Manila. Our chefs use traditional recipes and fresh
+              ingredients to create dishes that transport you to the streets of
+              Taipei.
+            </p>
+            <p class="text-gray-600 mb-6">
+              Each dish is carefully prepared with authentic spices and herbs
+              imported directly from Taiwan, ensuring an unforgettable dining
+              experience.
+            </p>
+            <button
+              class="bg-primary text-white px-6 py-3 rounded-button font-medium hover:bg-red-700 whitespace-nowrap"
+            >
+              Learn more about us
+            </button>
+          </div>
+          <div class="md:w-1/2">
+            <img
+              src="https://media-cdn.tripadvisor.com/media/photo-s/0c/a3/7c/a3/neat-and-nice-set-up.jpg"
+              alt="Restaurant Interior"
+              class="rounded-lg shadow-lg w-full"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    
+    <!-- Order Page (Initially Hidden) -->
+    <div
+  id="orderPage"
+  class="fixed inset-0 z-50 overflow-y-auto hidden pt-16"
+  style="background-image: url('https://static.vecteezy.com/system/resources/previews/017/647/719/non_2x/modern-golden-red-background-for-2023-chinese-new-year-banner-free-vector.jpg'); background-size: cover; background-position: center;"
+>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div class="flex justify-between items-center mb-8">
+      <div class="flex items-center gap-4">
+        <button
+          id="backToHomeBtn"
+          class="bg-white text-gray-900 flex items-center gap-2 border border-white rounded px-4 py-2"
+        >
+          <div class="w-8 h-8 flex items-center justify-center">
+            <i class="ri-arrow-left-line ri-lg"></i>
+          </div>
+          <span>Back to Home</span>
+        </button>
+        <h2 class="bg-white text-gray-900 font-normal text-2xl border border-white rounded px-4 py-2">Menu</h2> </button>
+        <h2 class="bg-white text-gray-900 font-normal text-2xl border border-white rounded px-4 py-2">Queue</h2> </button>
+        <h2 class="bg-white text-gray-900 font-normal text-2xl border border-white rounded px-4 py-2">Sales Report</h2> </button>
+      </div>
+      <button id="closeOrderBtn" class="text-gray-500 hover:text-gray-700">
+        <div class="w-8 h-8 flex items-center justify-center">
+          <i class="ri-close-line ri-2x"></i>
+        </div>
+      </button>
+    </div>
+    <div class="flex flex-col lg:flex-row">
+      
+
+
+
+          <!-- Categories and Menu Items -->
+          <div class="lg:w-3/4 pr-0 lg:pr-8">
+            <!-- Categories -->
+            <div class="mb-8">
+              <div class="flex space-x-4 overflow-x-auto pb-4">
+                <button
+                  class="category-btn bg-gray-200 text-gray-700 px-6 py-2 rounded-full hover:bg-gray-300 whitespace-nowrap"
+                  data-category="all"
+                >
+                  All
+                </button>
+                <button
+                  class="category-btn bg-gray-200 text-gray-700 px-6 py-2 rounded-full hover:bg-gray-300 whitespace-nowrap"
+                  data-category="beverages"
+                >
+                  Beverages
+                </button>
+                <button
+                  class="category-btn bg-gray-200 text-gray-700 px-6 py-2 rounded-full hover:bg-gray-300 whitespace-nowrap"
+                  data-category="roasting"
+                >
+                  Roasting
+                </button>
+                <button
+                  class="category-btn bg-gray-200 text-gray-700 px-6 py-2 rounded-full hover:bg-gray-300 whitespace-nowrap"
+                  data-category="dimsum"
+                >
+                  Dim Sum
+                </button>
+                <button
+                  class="category-btn bg-gray-200 text-gray-700 px-6 py-2 rounded-full hover:bg-gray-300 whitespace-nowrap"
+                  data-category="desserts"
+                >
+                  Dessert
+                </button>
+                <button
+                  class="category-btn bg-gray-200 text-gray-700 px-6 py-2 rounded-full hover:bg-gray-300 whitespace-nowrap"
+                  data-category="appetizers"
+                >
+                  Appetizer
+                </button>
+                <button
+                  class="category-btn bg-gray-200 text-gray-700 px-6 py-2 rounded-full hover:bg-gray-300 whitespace-nowrap"
+                  data-category="seafood"
+                >
+                  Seafood
+                </button>
+              </div>
+            </div>
+            <!-- Menu Items Grid -->
+            <div
+              id="menuGrid"
+              class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+            >
+              <!-- Beverages Category -->
+
+              <div
+                class="menu-item bg-white rounded-lg shadow-md overflow-hidden"
+                data-category="beverages"
+              >
+                <img
+                  src="https://readdy.ai/api/search-image?query=Sparkling%20lemonade%20with%20fresh%20mint%20and%20ice%20in%20a%20tall%20glass%2C%20bubbles%20visible%2C%20garnished%20with%20lemon%20slice%20and%20mint%20sprig%2C%20refreshing%20summer%20drink%20on%20white%20marble%20counter%2C%20professional%20beverage%20photography&width=300&height=200&seq=20&orientation=landscape"
+                  alt="Iced Fruit Tea"
+                  class="w-full h-40 object-cover"
+                />
+                <div class="p-4">
+                  <div class="flex justify-between items-start">
+                    <div>
+                      <h3 class="font-semibold">Iced Fruit Tea</h3>
+                      <p class="text-sm text-gray-600 mt-1">
+                        Chilled tea mixed with fresh fruit flavors for a refreshing taste.
+                      </p>
+                    </div>
+                    <p class="text-primary font-bold">P198</p>
+                  </div>
+                  <button
+                    class="mt-4 bg-primary text-white w-full py-2 rounded-button hover:bg-red-700 whitespace-nowrap"
+                  >
+                    Add to cart
+                  </button>
+                </div>
+              </div>
+
+
+              <div
+                class="menu-item bg-white rounded-lg shadow-md overflow-hidden"
+                data-category="beverages"
+              >
+                <img
+                  src="https://readdy.ai/api/search-image?query=Berry%20sparkling%20soda%20in%20elegant%20glass%20with%20fresh%20berries%20floating%2C%20ice%20cubes%2C%20fizzy%20bubbles%20visible%2C%20garnished%20with%20mint%2C%20professional%20beverage%20photography%20with%20bright%20lighting&width=300&height=200&seq=21&orientation=landscape"
+                  alt="Cranberry Juice with Mango"
+                  class="w-full h-40 object-cover"
+                />
+                <div class="p-4">
+                  <div class="flex justify-between items-start">
+                    <div>
+                      <h3 class="font-semibold">Cranberry Mango Juice</h3>
+                      <p class="text-sm text-gray-600 mt-1">
+                        Tangy cranberry juice blended with mango and mini sago.
+                      </p>
+                    </div>
+                    <p class="text-primary font-bold">P158</p>
+                  </div>
+                  <button
+                    class="mt-4 bg-primary text-white w-full py-2 rounded-button hover:bg-red-700 whitespace-nowrap"
+                  >
+                    Add to cart
+                  </button>
+                </div>
+              </div>
+
+
+              <div
+                class="menu-item bg-white rounded-lg shadow-md overflow-hidden"
+                data-category="beverages"
+              >
+                <img
+                  src="https://readdy.ai/api/search-image?query=Iced%20latte%20with%20perfect%20latte%20art%2C%20served%20in%20a%20tall%20glass%20with%20metal%20straw%2C%20coffee%20beans%20scattered%20around%2C%20professional%20coffee%20photography%20with%20soft%20lighting&width=300&height=200&seq=22&orientation=landscape"
+                  alt="Mango Juice"
+                  class="w-full h-40 object-cover"
+                />
+                <div class="p-4">
+                  <div class="flex justify-between items-start">
+                    <div>
+                      <h3 class="font-semibold">Mango Juice</h3>
+                      <p class="text-sm text-gray-600 mt-1">
+                        Fresh mango blended into a sweet, refreshing juice.
+                      </p>
+                    </div>
+                    <p class="text-primary font-bold">P178</p>
+                  </div>
+                  <button
+                    class="mt-4 bg-primary text-white w-full py-2 rounded-button hover:bg-red-700 whitespace-nowrap"
+                  >
+                    Add to cart
+                  </button>
+                </div>
+              </div>
+            
+              
+      <div
+class="menu-item bg-white rounded-lg shadow-md overflow-hidden"
+data-category="beverages"
+>
+<img
+  src="https://readdy.ai/api/search-image?query=Fresh%20Mango%20Smoothie&width=300&height=200"
+  alt="Orange Juice"
+  class="w-full h-40 object-cover"
+/>
+<div class="p-4">
+  <div class="flex justify-between items-start">
+    <div>
+      <h3 class="font-semibold">Orange Juice</h3>
+      <p class="text-sm text-gray-600 mt-1">
+        Freshly squeezed orange juice is sweet and refreshing.
+      </p>
+    </div>
+    <p class="text-primary font-bold">P178</p>
+  </div>
+  <button
+    class="mt-4 bg-primary text-white w-full py-2 rounded-button hover:bg-red-700 whitespace-nowrap"
+  >
+    Add to cart
+  </button>
+</div>
+</div>
+
+
+<div
+class="menu-item bg-white rounded-lg shadow-md overflow-hidden"
+data-category="beverages"
+>
+<img
+  src="https://readdy.ai/api/search-image?query=Thai%20Iced%20Tea&width=300&height=200"
+  alt="Lemonade"
+  class="w-full h-40 object-cover"
+/>
+<div class="p-4">
+  <div class="flex justify-between items-start">
+    <div>
+      <h3 class="font-semibold">Lemonade</h3>
+      <p class="text-sm text-gray-600 mt-1">
+        Fresh lemon juice mixed with water and sugar, served cold.
+      </p>
+    </div>
+    <p class="text-primary font-bold">P178</p>
+  </div>
+  <button
+    class="mt-4 bg-primary text-white w-full py-2 rounded-button hover:bg-red-700 whitespace-nowrap"
+  >
+    Add to cart
+  </button>
+</div>
+</div>
+
+
+<div
+class="menu-item bg-white rounded-lg shadow-md overflow-hidden"
+data-category="beverages"
+>
+<img
+  src="https://readdy.ai/api/search-image?query=Matcha%20Latte&width=300&height=200"
+  alt="Cantonese Lemon Tea"
+  class="w-full h-40 object-cover"
+/>
+<div class="p-4">
+  <div class="flex justify-between items-start">
+    <div>
+      <h3 class="font-semibold">Cantonese Lemon Tea</h3>
+      <p class="text-sm text-gray-600 mt-1">
+        Iced sweet black tea with lemon slices.
+      </p>
+    </div>
+    <p class="text-primary font-bold">P128</p>
+  </div>
+  <button
+    class="mt-4 bg-primary text-white w-full py-2 rounded-button hover:bg-red-700 whitespace-nowrap"
+  >
+    Add to cart
+  </button>
+</div>
+</div>
+
+
+<div
+class="menu-item bg-white rounded-lg shadow-md overflow-hidden"
+data-category="beverages"
+>
+<img
+  src="https://readdy.ai/api/search-image?query=Matcha%20Latte&width=300&height=200"
+  alt="Citron Fruit Tea"
+  class="w-full h-40 object-cover"
+/>
+<div class="p-4">
+  <div class="flex justify-between items-start">
+    <div>
+      <h3 class="font-semibold">Citron Fruit Tea</h3>
+      <p class="text-sm text-gray-600 mt-1">
+        A sweet and tangy tea with preserved citron and honey, served hot or cold.
+      </p>
+    </div>
+    <p class="text-primary font-bold">P168</p>
+  </div>
+  <button
+    class="mt-4 bg-primary text-white w-full py-2 rounded-button hover:bg-red-700 whitespace-nowrap"
+  >
+    Add to cart
+  </button>
+</div>
+</div>
+
+
+<div
+class="menu-item bg-white rounded-lg shadow-md overflow-hidden"
+data-category="beverages"
+>
+<img
+  src="https://readdy.ai/api/search-image?query=Matcha%20Latte&width=300&height=200"
+  alt="Coke with Citron"
+  class="w-full h-40 object-cover"
+/>
+<div class="p-4">
+  <div class="flex justify-between items-start">
+    <div>
+      <h3 class="font-semibold">Coke with Citron</h3>
+      <p class="text-sm text-gray-600 mt-1">
+        Coca-Cola served with a sweet and tangy citron twist for a refreshing citrus flavor.
+      </p>
+    </div>
+    <p class="text-primary font-bold">P168</p>
+  </div>
+  <button
+    class="mt-4 bg-primary text-white w-full py-2 rounded-button hover:bg-red-700 whitespace-nowrap"
+  >
+    Add to cart
+  </button>
+</div>
+</div>
+
+
+<div
+class="menu-item bg-white rounded-lg shadow-md overflow-hidden"
+data-category="beverages"
+>
+<img
+  src="https://readdy.ai/api/search-image?query=Matcha%20Latte&width=300&height=200"
+  alt="Sprite with Citron"
+  class="w-full h-40 object-cover"
+/>
+<div class="p-4">
+  <div class="flex justify-between items-start">
+    <div>
+      <h3 class="font-semibold">Sprite with Citron</h3>
+      <p class="text-sm text-gray-600 mt-1">
+        A crisp lemon-lime soda mixed with tangy citron for a refreshing citrus twist.
+      </p>
+    </div>
+    <p class="text-primary font-bold">P168</p>
+  </div>
+  <button
+    class="mt-4 bg-primary text-white w-full py-2 rounded-button hover:bg-red-700 whitespace-nowrap"
+  >
+    Add to cart
+  </button>
+</div>
+</div>
+
+
+<div
+class="menu-item bg-white rounded-lg shadow-md overflow-hidden"
+data-category="beverages"
+>
+<img
+  src="https://readdy.ai/api/search-image?query=Matcha%20Latte&width=300&height=200"
+  alt="Cantonese Iced Milk  Tea"
+  class="w-full h-40 object-cover"
+/>
+<div class="p-4">
+  <div class="flex justify-between items-start">
+    <div>
+      <h3 class="font-semibold">Cantonese Iced Milk  Tea</h3>
+      <p class="text-sm text-gray-600 mt-1">
+        Cold strong iced black tea with evaporated condensed milk.
+      </p>
+    </div>
+    <p class="text-primary font-bold">P148</p>
+  </div>
+  <button
+    class="mt-4 bg-primary text-white w-full py-2 rounded-button hover:bg-red-700 whitespace-nowrap"
+  >
+    Add to cart
+  </button>
+</div>
+</div>
+
+
+<div
+class="menu-item bg-white rounded-lg shadow-md overflow-hidden"
+data-category="beverages"
+>
+<img
+  src="https://readdy.ai/api/search-image?query=Matcha%20Latte&width=300&height=200"
+  alt="Iced Milk Tea"
+  class="w-full h-40 object-cover"
+/>
+<div class="p-4">
+  <div class="flex justify-between items-start">
+    <div>
+      <h3 class="font-semibold">Iced Milk Tea</h3>
+      <p class="text-sm text-gray-600 mt-1">
+        Chilled milk tea with coffee jelly cubes.
+      </p>
+    </div>
+    <p class="text-primary font-bold">P158</p>
+  </div>
+  <button
+    class="mt-4 bg-primary text-white w-full py-2 rounded-button hover:bg-red-700 whitespace-nowrap"
+  >
+    Add to cart
+  </button>
+</div>
+</div>
+
+              <!-- Roasting Category -->
+
+              <div
+                class="menu-item bg-white rounded-lg shadow-md overflow-hidden"
+                data-category="roasting"
+              >
+                <img
+                  src="https://readdy.ai/api/search-image?query=Perfectly%20roasted%20duck%20with%20crispy%20skin%2C%20glazed%20with%20honey%20sauce%2C%20served%20with%20vegetables%20on%20elegant%20plate%2C%20steam%20rising%2C%20professional%20food%20photography%20with%20dramatic%20lighting&width=300&height=200&seq=23&orientation=landscape"
+                  alt="Roast Duck"
+                  class="w-full h-40 object-cover"
+                />
+                <div class="p-4">
+                  <div class="flex justify-between items-start">
+                    <div>
+                      <h3 class="font-semibold">Roast Duck (1 Whole)</h3>
+                      <p class="text-sm text-gray-600 mt-1">
+                        Crispy-skinned duck roasted until tender and juicy.
+                      </p>
+                    </div>
+                    <p class="text-primary font-bold">P2688</p>
+                  </div>
+                  <button
+                    class="mt-4 bg-primary text-white w-full py-2 rounded-button hover:bg-red-700 whitespace-nowrap"
+                  >
+                    Add to cart
+                  </button>
+                </div>
+              </div>
+
+
+              <div
+                class="menu-item bg-white rounded-lg shadow-md overflow-hidden"
+                data-category="roasting"
+              >
+                <img
+                  src="https://readdy.ai/api/search-image?query=Perfectly%20roasted%20duck%20with%20crispy%20skin%2C%20glazed%20with%20honey%20sauce%2C%20served%20with%20vegetables%20on%20elegant%20plate%2C%20steam%20rising%2C%20professional%20food%20photography%20with%20dramatic%20lighting&width=300&height=200&seq=23&orientation=landscape"
+                  alt="Roasted Pork Belly"
+                  class="w-full h-40 object-cover"
+                />
+                <div class="p-4">
+                  <div class="flex justify-between items-start">
+                    <div>
+                      <h3 class="font-semibold">Roasted Pork Belly</h3>
+                      <p class="text-sm text-gray-600 mt-1">
+                        Juicy pork belly with crispy, crackling skin.
+                      </p>
+                    </div>
+                    <p class="text-primary font-bold">P428</p>
+                  </div>
+                  <button
+                    class="mt-4 bg-primary text-white w-full py-2 rounded-button hover:bg-red-700 whitespace-nowrap"
+                  >
+                    Add to cart
+                  </button>
+                </div>
+              </div>
+
+
+              <div
+                class="menu-item bg-white rounded-lg shadow-md overflow-hidden"
+                data-category="roasting"
+              >
+                <img
+                  src="https://readdy.ai/api/search-image?query=Perfectly%20roasted%20duck%20with%20crispy%20skin%2C%20glazed%20with%20honey%20sauce%2C%20served%20with%20vegetables%20on%20elegant%20plate%2C%20steam%20rising%2C%20professional%20food%20photography%20with%20dramatic%20lighting&width=300&height=200&seq=23&orientation=landscape"
+                  alt="Crispy Chicken"
+                  class="w-full h-40 object-cover"
+                />
+                <div class="p-4">
+                  <div class="flex justify-between items-start">
+                    <div>
+                      <h3 class="font-semibold">Crispy Chicken</h3>
+                      <p class="text-sm text-gray-600 mt-1">
+                        Golden, crispy-skinned chicken with tender, juicy meat.
+                      </p>
+                    </div>
+                    <p class="text-primary font-bold">P588</p>
+                  </div>
+                  <button
+                    class="mt-4 bg-primary text-white w-full py-2 rounded-button hover:bg-red-700 whitespace-nowrap"
+                  >
+                    Add to cart
+                  </button>
+                </div>
+              </div>
+
+              
+              <!-- dimsum category here -->
+
+              <div
+              class="menu-item bg-white rounded-lg shadow-md overflow-hidden"
+              data-category="dimsum"
+            >
+              <img
+                src="https://example.com/image1.jpg"
+                alt="Steamed Pork Xiao Long Bao"
+                class="w-full h-40 object-cover"
+              />
+              <div class="p-4">
+                <div class="flex justify-between items-start">
+                  <div>
+                    <h3 class="font-semibold">Steamed Pork Xiao Long Bao</h3>
+                    <p class="text-sm text-gray-600 mt-1">
+                      Delicate dumplings filled with shrimp and vegetables.
+                    </p>
+                  </div>
+                  <p class="text-primary font-bold">P398</p>
+                </div>
+                <button
+                  class="mt-4 bg-primary text-white w-full py-2 rounded-button hover:bg-red-700 whitespace-nowrap"
+                >
+                  Add to cart
+                </button>
+              </div>
+            </div>
+            
+            
+            <div
+              class="menu-item bg-white rounded-lg shadow-md overflow-hidden"
+              data-category="dimsum"
+            >
+              <img
+                src="https://example.com/image2.jpg"
+                alt="Steamed Vegetable and Fried Dumplings"
+                class="w-full h-40 object-cover"
+              />
+              <div class="p-4">
+                <div class="flex justify-between items-start">
+                  <div>
+                    <h3 class="font-semibold">Steamed Vegetable and Fried Dumplings</h3>
+                    <p class="text-sm text-gray-600 mt-1">
+                      Steamed or pan-fried dumplings filled with fresh vegetables.
+                    </p>
+                  </div>
+                  <p class="text-primary font-bold">P298</p>
+                </div>
+                <button
+                  class="mt-4 bg-primary text-white w-full py-2 rounded-button hover:bg-red-700 whitespace-nowrap"
+                >
+                  Add to cart
+                </button>
+              </div>
+            </div>
+            
+            
+            <div
+              class="menu-item bg-white rounded-lg shadow-md overflow-hidden"
+              data-category="dimsum"
+            >
+              <img
+                src="https://example.com/image3.jpg"
+                alt="Steamed Vegetarian Dumplings with truffle"
+                class="w-full h-40 object-cover"
+              />
+              <div class="p-4">
+                <div class="flex justify-between items-start">
+                  <div>
+                    <h3 class="font-semibold">Steamed Vegetarian Dumplings with truffle</h3>
+                    <p class="text-sm text-gray-600 mt-1">
+                      Vegetarian dumplings infused with aromatic truffle oil.
+                    </p>
+                  </div>
+                  <p class="text-primary font-bold">P328</p>
+                </div>
+                <button
+                  class="mt-4 bg-primary text-white w-full py-2 rounded-button hover:bg-red-700 whitespace-nowrap"
+                >
+                  Add to cart
+                </button>
+              </div>
+            </div>
+            
+            
+            <div
+              class="menu-item bg-white rounded-lg shadow-md overflow-hidden"
+              data-category="dimsum"
+            >
+              <img
+                src="https://example.com/image4.jpg"
+                alt="Steamed Shrimp and Pork Xiao Mai"
+                class="w-full h-40 object-cover"
+              />
+              <div class="p-4">
+                <div class="flex justify-between items-start">
+                  <div>
+                    <h3 class="font-semibold">Steamed Shrimp and Pork Xiao Mai</h3>
+                    <p class="text-sm text-gray-600 mt-1">
+                      Traditional open-faced dumplings with shrimp and pork.
+                    </p>
+                  </div>
+                  <p class="text-primary font-bold">P388</p>
+                </div>
+                <button
+                  class="mt-4 bg-primary text-white w-full py-2 rounded-button hover:bg-red-700 whitespace-nowrap"
+                >
+                  Add to cart
+                </button>
+              </div>
+            </div>
+            
+            
+            <div
+              class="menu-item bg-white rounded-lg shadow-md overflow-hidden"
+              data-category="dimsum"
+            >
+              <img
+                src="https://example.com/image5.jpg"
+                alt="Pan Fried Siopao"
+                class="w-full h-40 object-cover"
+              />
+              <div class="p-4">
+                <div class="flex justify-between items-start">
+                  <div>
+                    <h3 class="font-semibold">Pan Fried Siopao</h3>
+                    <p class="text-sm text-gray-600 mt-1">
+                      Soft buns with a crispy bottom, filled with savory pork.
+                    </p>
+                  </div>
+                  <p class="text-primary font-bold">P328</p>
+                </div>
+                <button
+                  class="mt-4 bg-primary text-white w-full py-2 rounded-button hover:bg-red-700 whitespace-nowrap"
+                >
+                  Add to cart
+                </button>
+              </div>
+            </div>
+
+
+            <div
+            class="menu-item bg-white rounded-lg shadow-md overflow-hidden"
+            data-category="dimsum"
+          >
+            <img
+              src="https://example.com/image5.jpg"
+              alt="Steamed Asado Siopao"
+              class="w-full h-40 object-cover"
+            />
+            <div class="p-4">
+              <div class="flex justify-between items-start">
+                <div>
+                  <h3 class="font-semibold">Steamed Asado Siopao</h3>
+                  <p class="text-sm text-gray-600 mt-1">
+                    Fluffy steamed buns stuffed with sweet pork asado.
+                  </p>
+                </div>
+                <p class="text-primary font-bold">P298</p>
+              </div>
+              <button
+                class="mt-4 bg-primary text-white w-full py-2 rounded-button hover:bg-red-700 whitespace-nowrap"
+              >
+                Add to cart
+              </button>
+            </div>
+          </div>
+
+
+          <div
+          class="menu-item bg-white rounded-lg shadow-md overflow-hidden"
+          data-category="dimsum"
+        >
+          <img
+            src="https://example.com/image5.jpg"
+            alt="Steamed Chicken Feet"
+            class="w-full h-40 object-cover"
+          />
+          <div class="p-4">
+            <div class="flex justify-between items-start">
+              <div>
+                <h3 class="font-semibold">Steamed Chicken Feet</h3>
+                <p class="text-sm text-gray-600 mt-1">
+                  ender chicken feet braised with black bean sauce.
+                </p>
+              </div>
+              <p class="text-primary font-bold">P228</p>
+            </div>
+            <button
+              class="mt-4 bg-primary text-white w-full py-2 rounded-button hover:bg-red-700 whitespace-nowrap"
+            >
+              Add to cart
+            </button>
+          </div>
+        </div>
+
+
+        <div
+        class="menu-item bg-white rounded-lg shadow-md overflow-hidden"
+        data-category="dimsum"
+      >
+        <img
+          src="https://example.com/image5.jpg"
+          alt="Steamed Xiao Long Bao with XO sauce"
+          class="w-full h-40 object-cover"
+        />
+        <div class="p-4">
+          <div class="flex justify-between items-start">
+            <div>
+              <h3 class="font-semibold">Steamed Xiao Long Bao with XO sauce</h3>
+              <p class="text-sm text-gray-600 mt-1">
+                Soup-filled pork dumplings topped with XO sauce.
+              </p>
+            </div>
+            <p class="text-primary font-bold">P398</p>
+          </div>
+          <button
+            class="mt-4 bg-primary text-white w-full py-2 rounded-button hover:bg-red-700 whitespace-nowrap"
+          >
+            Add to cart
+          </button>
+        </div>
+      </div>
+
+          <!-- dessert category -->
+      
+          <div
+  class="menu-item bg-white rounded-lg shadow-md overflow-hidden"
+  data-category="desserts"
+>
+  <img
+    src="https://example.com/image4.jpg"
+    alt="Green Tea Ice Cream and Red Bean Ice"
+    class="w-full h-40 object-cover"
+  />
+  <div class="p-4">
+    <div class="flex justify-between items-start">
+      <div>
+        <h3 class="font-semibold">Green Tea Ice Cream and Red Bean Ice</h3>
+        <p class="text-sm text-gray-600 mt-1">
+          Green tea ice cream served with sweet red beans.
+        </p>
+      </div>
+      <p class="text-primary font-bold">P228</p>
+    </div>
+    <button
+      class="mt-4 bg-primary text-white w-full py-2 rounded-button hover:bg-red-700 whitespace-nowrap"
+    >
+      Add to cart
+    </button>
+  </div>
+</div>
+
+
+<div
+  class="menu-item bg-white rounded-lg shadow-md overflow-hidden"
+  data-category="desserts"
+>
+  <img
+    src="https://example.com/image2.jpg"
+    alt="Fresh Mango Cubes on Shaved Ice"
+    class="w-full h-40 object-cover"
+  />
+  <div class="p-4">
+    <div class="flex justify-between items-start">
+      <div>
+        <h3 class="font-semibold">Fresh Mango Cubes on Shaved Ice</h3>
+        <p class="text-sm text-gray-600 mt-1">
+          Sweet mango cubes over fine shaved ice.
+        </p>
+      </div>
+      <p class="text-primary font-bold">P288</p>
+    </div>
+    <button
+      class="mt-4 bg-primary text-white w-full py-2 rounded-button hover:bg-red-700 whitespace-nowrap"
+    >
+      Add to cart
+    </button>
+  </div>
+</div>
+
+
+<div
+  class="menu-item bg-white rounded-lg shadow-md overflow-hidden"
+  data-category="desserts"
+>
+  <img
+    src="https://example.com/image3.jpg"
+    alt="Mango Supreme"
+    class="w-full h-40 object-cover"
+  />
+  <div class="p-4">
+    <div class="flex justify-between items-start">
+      <div>
+        <h3 class="font-semibold">Mango Supreme</h3>
+        <p class="text-sm text-gray-600 mt-1">
+          Mango dessert with layers of fruit and cream.
+        </p>
+      </div>
+      <p class="text-primary font-bold">P288</p>
+    </div>
+    <button
+      class="mt-4 bg-primary text-white w-full py-2 rounded-button hover:bg-red-700 whitespace-nowrap"
+    >
+      Add to cart
+    </button>
+  </div>
+</div>
+
+
+<div
+class="menu-item bg-white rounded-lg shadow-md overflow-hidden"
+data-category="desserts"
+>
+<img
+  src="https://example.com/image1.jpg"
+  alt="Bellagio Breeze"
+  class="w-full h-40 object-cover"
+/>
+<div class="p-4">
+  <div class="flex justify-between items-start">
+    <div>
+      <h3 class="font-semibold">Bellagio Breeze</h3>
+      <p class="text-sm text-gray-600 mt-1">
+        Signature shaved ice dessert with assorted toppings.
+      </p>
+    </div>
+    <p class="text-primary font-bold">P388</p>
+  </div>
+  <button
+    class="mt-4 bg-primary text-white w-full py-2 rounded-button hover:bg-red-700 whitespace-nowrap"
+  >
+    Add to cart
+  </button>
+</div>
+</div>
+
+
+<div
+  class="menu-item bg-white rounded-lg shadow-md overflow-hidden"
+  data-category="desserts"
+>
+  <img
+    src="https://example.com/image5.jpg"
+    alt="Peanut Smoothie"
+    class="w-full h-40 object-cover"
+  />
+  <div class="p-4">
+    <div class="flex justify-between items-start">
+      <div>
+        <h3 class="font-semibold">Peanut Smoothie</h3>
+        <p class="text-sm text-gray-600 mt-1">
+          Creamy, nutty peanut-flavored smoothie.
+        </p>
+      </div>
+      <p class="text-primary font-bold">P268</p>
+    </div>
+    <button
+      class="mt-4 bg-primary text-white w-full py-2 rounded-button hover:bg-red-700 whitespace-nowrap"
+    >
+      Add to cart
+    </button>
+  </div>
+</div>
+<div
+  class="menu-item bg-white rounded-lg shadow-md overflow-hidden"
+  data-category="desserts"
+>
+  <img
+    src="https://example.com/image5.jpg"
+    alt="Fresh Mango Smoothie"
+    class="w-full h-40 object-cover"
+  />
+  <div class="p-4">
+    <div class="flex justify-between items-start">
+      <div>
+        <h3 class="font-semibold">Fresh Mango Smoothie</h3>
+        <p class="text-sm text-gray-600 mt-1">
+          Refreshing smoothie made with ripe mangoes.
+        </p>
+      </div>
+      <p class="text-primary font-bold">P268</p>
+    </div>
+    <button
+      class="mt-4 bg-primary text-white w-full py-2 rounded-button hover:bg-red-700 whitespace-nowrap"
+    >
+      Add to cart
+    </button>
+  </div>
+</div>
+<div
+  class="menu-item bg-white rounded-lg shadow-md overflow-hidden"
+  data-category="desserts"
+>
+  <img
+    src="https://example.com/image5.jpg"
+    alt="Strawberry Yogurt Smoothie"
+    class="w-full h-40 object-cover"
+  />
+  <div class="p-4">
+    <div class="flex justify-between items-start">
+      <div>
+        <h3 class="font-semibold">Strawberry Yogurt Smoothie</h3>
+        <p class="text-sm text-gray-600 mt-1">
+          Smoothie blended with strawberries and yogurt.
+        </p>
+      </div>
+      <p class="text-primary font-bold">P288</p>
+    </div>
+    <button
+      class="mt-4 bg-primary text-white w-full py-2 rounded-button hover:bg-red-700 whitespace-nowrap"
+    >
+      Add to cart
+    </button>
+  </div>
+</div>
+
+        <!--appetizers category -->
+
+<div
+  class="menu-item bg-white rounded-lg shadow-md overflow-hidden"
+  data-category="appetizers"
+>
+  <img
+    src="https://example.com/image1.jpg"
+    alt="Vietnamese Egg Roll"
+    class="w-full h-40 object-cover"
+  />
+  <div class="p-4">
+    <div class="flex justify-between items-start">
+      <div>
+        <h3 class="font-semibold">Vietnamese Egg Roll</h3>
+        <p class="text-sm text-gray-600 mt-1">
+          Crispy fried rolls filled with pork and vegetables.
+        </p>
+      </div>
+      <p class="text-primary font-bold">P228</p>
+    </div>
+    <button
+      class="mt-4 bg-primary text-white w-full py-2 rounded-button hover:bg-red-700 whitespace-nowrap"
+    >
+      Add to cart
+    </button>
+  </div>
+</div>
+
+<div
+  class="menu-item bg-white rounded-lg shadow-md overflow-hidden"
+  data-category="appetizers"
+>
+  <img
+    src="https://example.com/image2.jpg"
+    alt="Taiwanese Omellete with Presereved Turnip Beet"
+    class="w-full h-40 object-cover"
+  />
+  <div class="p-4">
+    <div class="flex justify-between items-start">
+      <div>
+        <h3 class="font-semibold">Taiwanese Omellete with Presereved Turnip Beet</h3>
+        <p class="text-sm text-gray-600 mt-1">
+          Egg omelette with savory preserved turnip bits.
+        </p>
+      </div>
+      <p class="text-primary font-bold">P228</p>
+    </div>
+    <button
+      class="mt-4 bg-primary text-white w-full py-2 rounded-button hover:bg-red-700 whitespace-nowrap"
+    >
+      Add to cart
+    </button>
+  </div>
+</div>
+
+
+<div
+  class="menu-item bg-white rounded-lg shadow-md overflow-hidden"
+  data-category="appetizers"
+>
+  <img
+    src="https://example.com/image5.jpg"
+    alt="Pineapple and Shrimp Stuffed in Crullers"
+    class="w-full h-40 object-cover"
+  />
+  <div class="p-4">
+    <div class="flex justify-between items-start">
+      <div>
+        <h3 class="font-semibold">Pineapple and Shrimp Stuffed in Crullers</h3>
+        <p class="text-sm text-gray-600 mt-1">
+          Crunchy crullers filled with shrimp and pineapple
+        </p>
+      </div>
+      <p class="text-primary font-bold">P428</p>
+    </div>
+    <button
+      class="mt-4 bg-primary text-white w-full py-2 rounded-button hover:bg-red-700 whitespace-nowrap"
+    >
+      Add to cart
+    </button>
+  </div>
+</div>
+
+
+
+
+<div
+  class="menu-item bg-white rounded-lg shadow-md overflow-hidden"
+  data-category="appetizers"
+>
+  <img
+    src="https://example.com/image4.jpg"
+    alt="Tufo with Presereved Egg and Pork Floss"
+    class="w-full h-40 object-cover"
+  />
+  <div class="p-4">
+    <div class="flex justify-between items-start">
+      <div>
+        <h3 class="font-semibold">Tufo with Presereved Egg and Pork Floss</h3>
+        <p class="text-sm text-gray-600 mt-1">
+          Chilled tofu topped with century egg and pork floss.
+        </p>
+      </div>
+      <p class="text-primary font-bold">P228</p>
+    </div>
+    <button
+      class="mt-4 bg-primary text-white w-full py-2 rounded-button hover:bg-red-700 whitespace-nowrap"
+    >
+      Add to cart
+    </button>
+  </div>
+</div>
+
+
+
+<div
+  class="menu-item bg-white rounded-lg shadow-md overflow-hidden"
+  data-category="appetizers"
+>
+  <img
+    src="https://example.com/image5.jpg"
+    alt="Pan Fried Dumpling"
+    class="w-full h-40 object-cover"
+  />
+  <div class="p-4">
+    <div class="flex justify-between items-start">
+      <div>
+        <h3 class="font-semibold">Pan Fried Dumpling</h3>
+        <p class="text-sm text-gray-600 mt-1">
+          Dumplings pan-fried to a golden crisp.
+        </p>
+      </div>
+      <p class="text-primary font-bold">P328</p>
+    </div>
+    <button
+      class="mt-4 bg-primary text-white w-full py-2 rounded-button hover:bg-red-700 whitespace-nowrap"
+    >
+      Add to cart
+    </button>
+  </div>
+</div>
+
+<div
+  class="menu-item bg-white rounded-lg shadow-md overflow-hidden"
+  data-category="appetizers"
+>
+  <img
+    src="https://example.com/image3.jpg"
+    alt="Taiwanese Sausage"
+    class="w-full h-40 object-cover"
+  />
+  <div class="p-4">
+    <div class="flex justify-between items-start">
+      <div>
+        <h3 class="font-semibold">Taiwanese Sausage</h3>
+        <p class="text-sm text-gray-600 mt-1">
+          Sweet and savory Taiwanese-style pork sausage.
+        </p>
+      </div>
+      <p class="text-primary font-bold">P228</p>
+    </div>
+    <button
+      class="mt-4 bg-primary text-white w-full py-2 rounded-button hover:bg-red-700 whitespace-nowrap"
+    >
+      Add to cart
+    </button>
+  </div>
+</div>
+
+<div
+  class="menu-item bg-white rounded-lg shadow-md overflow-hidden"
+  data-category="appetizers"
+>
+  <img
+    src="https://example.com/image5.jpg"
+    alt="Machang"
+    class="w-full h-40 object-cover"
+  />
+  <div class="p-4">
+    <div class="flex justify-between items-start">
+      <div>
+        <h3 class="font-semibold">Machang</h3>
+        <p class="text-sm text-gray-600 mt-1">
+          Glutinous rice and pork wrapped in bamboo leaves.
+        </p>
+      </div>
+      <p class="text-primary font-bold">P168</p>
+    </div>
+    <button
+      class="mt-4 bg-primary text-white w-full py-2 rounded-button hover:bg-red-700 whitespace-nowrap"
+    >
+      Add to cart
+    </button>
+  </div>
+</div>
+
+                <!-- seafood category -->
+
+<div
+                class="menu-item bg-white rounded-lg shadow-md overflow-hidden"
+                data-category="seafood"
+              >
+                <img
+                  src="https://readdy.ai/api/search-image?query=Perfectly%20roasted%20duck%20with%20crispy%20skin%2C%20glazed%20with%20honey%20sauce%2C%20served%20with%20vegetables%20on%20elegant%20plate%2C%20steam%20rising%2C%20professional%20food%20photography%20with%20dramatic%20lighting&width=300&height=200&seq=23&orientation=landscape"
+                  alt="Steamed Fish Fillet"
+                  class="w-full h-40 object-cover"
+                />
+                <div class="p-4">
+                  <div class="flex justify-between items-start">
+                    <div>
+                      <h3 class="font-semibold">Steamed Fish Fillet</h3>
+                      <p class="text-sm text-gray-600 mt-1">
+                        Steamed fish fillet topped with crispy soybean crumbs.
+                      </p>
+                    </div>
+                    <p class="text-primary font-bold">P428</p>
+                  </div>
+                  <button
+                    class="mt-4 bg-primary text-white w-full py-2 rounded-button hover:bg-red-700 whitespace-nowrap"
+                  >
+                    Add to cart
+                  </button>
+                </div>
+              </div>
+              <div
+                class="menu-item bg-white rounded-lg shadow-md overflow-hidden"
+                data-category="seafood"
+              >
+                <img
+                  src="https://readdy.ai/api/search-image?query=Perfectly%20roasted%20duck%20with%20crispy%20skin%2C%20glazed%20with%20honey%20sauce%2C%20served%20with%20vegetables%20on%20elegant%20plate%2C%20steam%20rising%2C%20professional%20food%20photography%20with%20dramatic%20lighting&width=300&height=200&seq=23&orientation=landscape"
+                  alt="Sweet and Sour Fish Fillet"
+                  class="w-full h-40 object-cover"
+                />
+                <div class="p-4">
+                  <div class="flex justify-between items-start">
+                    <div>
+                      <h3 class="font-semibold">Sweet and Sour Fish Fillet</h3>
+                      <p class="text-sm text-gray-600 mt-1">
+                        Crispy fish fillet tossed in sweet and sour sauce.
+                      </p>
+                    </div>
+                    <p class="text-primary font-bold">P428</p>
+                  </div>
+                  <button
+                    class="mt-4 bg-primary text-white w-full py-2 rounded-button hover:bg-red-700 whitespace-nowrap"
+                  >
+                    Add to cart
+                  </button>
+                </div>
+              </div>
+              <div
+                class="menu-item bg-white rounded-lg shadow-md overflow-hidden"
+                data-category="seafood"
+              >
+                <img
+                  src="https://readdy.ai/api/search-image?query=Perfectly%20roasted%20duck%20with%20crispy%20skin%2C%20glazed%20with%20honey%20sauce%2C%20served%20with%20vegetables%20on%20elegant%20plate%2C%20steam%20rising%2C%20professional%20food%20photography%20with%20dramatic%20lighting&width=300&height=200&seq=23&orientation=landscape"
+                  alt="Spicy Garlic Fish in Claypot"
+                  class="w-full h-40 object-cover"
+                />
+                <div class="p-4">
+                  <div class="flex justify-between items-start">
+                    <div>
+                      <h3 class="font-semibold">Spicy Garlic Fish in Claypot</h3>
+                      <p class="text-sm text-gray-600 mt-1">
+                        Fish fillet cooked in a claypot with spicy garlic sauce.
+                      </p>
+                    </div>
+                    <p class="text-primary font-bold">P528</p>
+                  </div>
+                  <button
+                    class="mt-4 bg-primary text-white w-full py-2 rounded-button hover:bg-red-700 whitespace-nowrap"
+                  >
+                    Add to cart
+                  </button>
+                </div>
+              </div>
+
+            </div>
+          </div>
+          <!-- Shopping Cart -->
+          <div class="lg:w-1/4 mt-8 lg:mt-0">
+            <div class="bg-white rounded-lg shadow-lg p-6 sticky top-24">
+              <h3 class="text-xl font-bold text-gray-900 mb-4">Your Order</h3>
+              <div class="border-t border-gray-200 py-4">
+                <div class="space-y-4">
+                  <!-- Cart Item 1 -->
+                  <div class="flex justify-between">
+                    <div>
+                      <h4 class="font-medium">Select an Item</h4>
+                      <p class="text-sm text-gray-600">Php 0</p>
+                    </div>
+                    <div class="flex items-center">
+                      <div class="quantity-control mr-2">
+                        <button class="quantity-btn">-</button>
+                        <span class="mx-2">1</span>
+                        <button class="quantity-btn">+</button>
+                      </div>
+                      <button class="text-gray-400 hover:text-red-500">
+                        <div class="w-6 h-6 flex items-center justify-center">
+                          <i class="ri-delete-bin-line"></i>
+                        </div>
+                      </button>
+                    </div>
+                  </div>
+                  <!-- Cart Item 2 -->
+                  <div class="flex justify-between">
+                    <div>
+                      <h4 class="font-medium">Select an Item</h4>
+                      <p class="text-sm text-gray-600">Php 0</p>
+                    </div>
+                    <div class="flex items-center">
+                      <div class="quantity-control mr-2">
+                        <button class="quantity-btn">-</button>
+                        <span class="mx-2">2</span>
+                        <button class="quantity-btn">+</button>
+                      </div>
+                      <button class="text-gray-400 hover:text-red-500">
+                        <div class="w-6 h-6 flex items-center justify-center">
+                          <i class="ri-delete-bin-line"></i>
+                        </div>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="border-t border-gray-200 py-4">
+                <div class="flex justify-between mb-2">
+                  <span class="text-gray-600">Subtotal</span>
+                  <span class="font-medium">$26.85</span>
+                </div>
+                <div class="flex justify-between mb-2">
+                  <span class="text-gray-600">Tax</span>
+                  <span class="font-medium">$2.22</span>
+                </div>
+                <div class="flex justify-between font-bold text-lg">
+                  <span>Total</span>
+                  <span>$29.07</span>
+                </div>
+              </div>
+              <button
+                class="mt-4 bg-primary text-white w-full py-3 rounded-button font-medium hover:bg-red-700 whitespace-nowrap"
+              >
+                Place Order
+              </button>
+              <button
+                class="mt-2 bg-white text-gray-700 border border-gray-300 w-full py-3 rounded-button font-medium hover:bg-gray-100 whitespace-nowrap"
+              >
+                Continue Shopping
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+          <div>
+            <span class="font-['Pacifico'] text-white text-2xl">Lugang Cafe</span>
+            <p class="mt-4 text-gray-400">
+              Authentic Taiwanese and Cantonese cuisine bringing the flavors of Taiwan to Manila,
+              PH since 2010.
+            </p>
+          </div>
+          <div>
+            <h3 class="text-lg font-semibold mb-4">Hours</h3>
+            <ul class="space-y-2 text-gray-400">
+              <li>Monday - Friday: 11:00 AM - 10:00 PM</li>
+              <li>Saturday: 12:00 PM - 11:00 PM</li>
+              <li>Sunday: 12:00 PM - 9:00 PM</li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="text-lg font-semibold mb-4">Contact</h3>
+            <ul class="space-y-2 text-gray-400">
+              <li class="flex items-center">
+                <div class="w-5 h-5 flex items-center justify-center mr-2">
+                  <i class="ri-map-pin-line"></i>
+                </div>
+                Level 2 City Center SM City North Edsa
+              </li>
+              <li class="flex items-center">
+                <div class="w-5 h-5 flex items-center justify-center mr-2">
+                  <i class="ri-phone-line"></i>
+                </div>
+                (915) 727-7919
+              </li>
+              <li class="flex items-center">
+                <div class="w-5 h-5 flex items-center justify-center mr-2">
+                  <i class="ri-mail-line"></i>
+                </div>
+                info@LugangCafe.com
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="text-lg font-semibold mb-4">Follow Us</h3>
+            <div class="flex space-x-4">
+              <a href="#" class="text-gray-400 hover:text-white">
+                <div
+                  class="w-10 h-10 flex items-center justify-center border border-gray-700 rounded-full"
+                >
+                  <i class="ri-facebook-fill"></i>
+                </div>
+              </a>
+              <a href="#" class="text-gray-400 hover:text-white">
+                <div
+                  class="w-10 h-10 flex items-center justify-center border border-gray-700 rounded-full"
+                >
+                  <i class="ri-instagram-line"></i>
+                </div>
+              </a>
+              <a href="#" class="text-gray-400 hover:text-white">
+                <div
+                  class="w-10 h-10 flex items-center justify-center border border-gray-700 rounded-full"
+                >
+                  <i class="ri-twitter-x-line"></i>
+                </div>
+              </a>
+              <a href="#" class="text-gray-400 hover:text-white">
+                <div
+                  class="w-10 h-10 flex items-center justify-center border border-gray-700 rounded-full"
+                >
+                  <i class="ri-yelp-line"></i>
+                </div>
+              </a>
+            </div>
+            <h3 class="text-lg font-semibold mt-6 mb-4">We Accept</h3>
+            <div class="flex space-x-4">
+              <div class="w-10 h-6 flex items-center justify-center">
+                <i class="ri-visa-fill ri-lg"></i>
+              </div>
+              <div class="w-10 h-6 flex items-center justify-center">
+                <i class="ri-mastercard-fill ri-lg"></i>
+              </div>
+              <div class="w-10 h-6 flex items-center justify-center">
+                <i class="ri-paypal-fill ri-lg"></i>
+              </div>
+              <div class="w-10 h-6 flex items-center justify-center">
+                <i class="ri-american-express-fill ri-lg"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div
+          class="border-t border-gray-800 mt-12 pt-8 text-center text-gray-400"
+        >
+          <p>© 2025 Fine Thai Cuisine. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const orderNowBtn = document.getElementById("orderNowBtn");
+        const closeOrderBtn = document.getElementById("closeOrderBtn");
+        const backToHomeBtn = document.getElementById("backToHomeBtn");
+        const orderPage = document.getElementById("orderPage");
+        const categoryBtns = document.querySelectorAll(".category-btn");
+        const menuItems = document.querySelectorAll(".menu-item");
+        function hideOrderPage() {
+          orderPage.classList.add("hidden");
+          document.body.style.overflow = "auto";
+        }
+        function filterMenuItems(category) {
+          menuItems.forEach((item) => {
+            if (category === "all" || item.dataset.category === category) {
+              item.style.display = "block";
+            } else {
+              item.style.display = "none";
+            }
+          });
+        }
+        categoryBtns.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            categoryBtns.forEach((b) =>
+              b.classList.remove("bg-primary", "text-white"),
+            );
+            btn.classList.add("bg-primary", "text-white");
+            filterMenuItems(btn.dataset.category);
+          });
+        });
+        orderNowBtn.addEventListener("click", function () {
+          orderPage.classList.remove("hidden");
+          document.body.style.overflow = "hidden";
+        });
+        closeOrderBtn.addEventListener("click", hideOrderPage);
+        backToHomeBtn.addEventListener("click", hideOrderPage);
+      });
+    </script>
+  </body>
+</html>

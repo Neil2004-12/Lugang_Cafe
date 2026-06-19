@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fine Thai Cuisine - Sales Report</title>
+    <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: { primary: "#B91C1C", secondary: "#F97316" },
+            borderRadius: {
+              none: "0px",
+              sm: "4px",
+              DEFAULT: "8px",
+              md: "12px",
+              lg: "16px",
+              xl: "20px",
+              "2xl": "24px",
+              "3xl": "32px",
+              full: "9999px",
+              button: "8px",
+            },
+          },
+        },
+      };
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css"
+    />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/echarts/5.5.0/echarts.min.js"></script>
+    <style>
+      :where([class^="ri-"])::before { content: "\f3c2"; }
+      body {
+      background-image: url('https://readdy.ai/api/search-image?query=traditional%252520Thai%252520pattern%252520in%252520red%252520and%252520orange%252520colors%25252C%252520wave%252520pattern%25252C%252520seamless%252520pattern%25252C%252520high%252520quality%25252C%252520detailed%252520texture%25252C%252520vibrant%252520colors%25252C%252520traditional%252520Thai%252520art%252520style%25252C%252520elegant%252520and%252520cultural%252520design&width=1920&height=1080&seq=1&orientation=landscape');
+      background-repeat: repeat;
+      }
+      input[type="number"]::-webkit-inner-spin-button,
+      input[type="number"]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+      }
+      .tab-active {
+      background-color: #B91C1C;
+      color: white;
+      }
+      .custom-checkbox {
+      display: none;
+      }
+      .custom-checkbox-label {
+      display: inline-flex;
+      align-items: center;
+      cursor: pointer;
+      }
+      .custom-checkbox-label .checkbox-icon {
+      width: 18px;
+      height: 18px;
+      border: 2px solid #B91C1C;
+      border-radius: 4px;
+      margin-right: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+      }
+      .custom-checkbox:checked + .custom-checkbox-label .checkbox-icon {
+      background-color: #B91C1C;
+      border-color: #B91C1C;
+      }
+      .custom-checkbox:checked + .custom-checkbox-label .checkbox-icon::after {
+      content: "";
+      width: 10px;
+      height: 10px;
+      background-color: white;
+      border-radius: 2px;
+      }
+      .custom-switch {
+      position: relative;
+      display: inline-block;
+      width: 44px;
+      height: 24px;
+      }
+      .custom-switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+      }
+      .switch-slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: #e5e7eb;
+      transition: .4s;
+      border-radius: 24px;
+      }
+      .switch-slider:before {
+      position: absolute;
+      content: "";
+      height: 18px;
+      width: 18px;
+      left: 3px;
+      bottom: 3px;
+      background-color: white;
+      transition: .4s;
+      border-radius: 50%;
+      }
+      input:checked + .switch-slider {
+      background-color: #B91C1C;
+      }
+      input:checked + .switch-slider:before {
+      transform: translateX(20px);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="min-h-screen flex flex-col">
+      <!-- Navigation Bar -->
+      <div class="p-4 flex items-center gap-4">
+        <a
+          href="#"
+          class="bg-white py-2 px-4 rounded-button flex items-center gap-2 shadow-md !rounded-button whitespace-nowrap"
+        >
+          <i class="ri-arrow-left-line"></i>
+          Back to Home
+        </a>
+        <a
+          href="#"
+          class="bg-white py-2 px-4 rounded-button shadow-md !rounded-button whitespace-nowrap"
+          >Menu</a
+        >
+        <a
+          href="https://readdy.ai/home/8d8010e2-9e13-40d3-b4d8-8ad9b3d527ab/7c2491cf-6d7d-4ba4-9e18-1530231dba31"
+          data-readdy="true"
+          class="bg-white py-2 px-4 rounded-button shadow-md !rounded-button whitespace-nowrap"
+          >Queue</a
+        >
+        <a
+          href="#"
+          class="bg-primary text-white py-2 px-4 rounded-button shadow-md !rounded-button whitespace-nowrap"
+          >Sales Report</a
+        >
+      </div>
+      <!-- Main Content -->
+      <div class="flex-1 flex flex-col items-center p-4">
+        <div class="bg-white rounded-lg shadow-lg w-full max-w-6xl p-6">
+          <!-- Sales Report Header -->
+          <div class="flex justify-between items-center mb-6">
+            <h1 class="text-2xl font-bold">Sales Report</h1>
+            <div class="text-gray-600">
+              <span id="current-date">May 13, 2025</span> |
+              <span id="current-time">14:35</span>
+            </div>
+          </div>
+          <!-- Report Controls -->
+          <div class="flex flex-wrap justify-between items-center mb-6">
+            <div class="flex gap-2">
+              <button
+                class="px-4 py-2 rounded-full tab-active !rounded-full whitespace-nowrap"
+              >
+                Daily
+              </button>
+              <button
+                class="px-4 py-2 rounded-full bg-gray-100 !rounded-full whitespace-nowrap"
+              >
+                Weekly
+              </button>
+              <button
+                class="px-4 py-2 rounded-full bg-gray-100 !rounded-full whitespace-nowrap"
+              >
+                Monthly
+              </button>
+            </div>
+            <div class="flex gap-3 mt-3 sm:mt-0">
+              <div class="relative">
+                <input
+                  type="text"
+                  class="pl-10 pr-4 py-2 border border-gray-300 rounded-button text-sm"
+                  placeholder="May 13, 2025"
+                  id="date-picker"
+                />
+                <div
+                  class="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 flex items-center justify-center"
+                >
+                  <i class="ri-calendar-line text-gray-500"></i>
+                </div>
+              </div>
+              <button
+                class="bg-gray-100 py-2 px-4 rounded-button flex items-center gap-2 !rounded-button whitespace-nowrap"
+              >
+                <i class="ri-download-line"></i>
+                Export
+              </button>
+              <button
+                class="bg-gray-100 py-2 px-4 rounded-button flex items-center gap-2 !rounded-button whitespace-nowrap"
+              >
+                <i class="ri-printer-line"></i>
+                Print
+              </button>
+            </div>
+          </div>
+          <!-- Key Metrics -->
+          <div
+            class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6"
+          >
+            <!-- Total Revenue -->
+            <div
+              class="bg-white border border-gray-200 rounded-lg p-4 shadow-sm"
+            >
+              <div class="flex justify-between items-start">
+                <div>
+                  <p class="text-gray-500 text-sm">Total Revenue</p>
+                  <p class="text-2xl font-bold">₱24,856</p>
+                </div>
+                <div class="flex items-center text-green-600 text-sm">
+                  <i class="ri-arrow-up-line"></i>
+                  <span>8.2%</span>
+                </div>
+              </div>
+              <div class="h-12 mt-2" id="revenue-mini-chart"></div>
+            </div>
+            <!-- Average Order Value -->
+            <div
+              class="bg-white border border-gray-200 rounded-lg p-4 shadow-sm"
+            >
+              <div class="flex justify-between items-start">
+                <div>
+                  <p class="text-gray-500 text-sm">Avg Order Value</p>
+                  <p class="text-2xl font-bold">₱842</p>
+                </div>
+                <div class="flex items-center text-green-600 text-sm">
+                  <i class="ri-arrow-up-line"></i>
+                  <span>3.5%</span>
+                </div>
+              </div>
+              <div class="h-12 mt-2" id="avg-order-mini-chart"></div>
+            </div>
+            <!-- Number of Orders -->
+            <div
+              class="bg-white border border-gray-200 rounded-lg p-4 shadow-sm"
+            >
+              <div class="flex justify-between items-start">
+                <div>
+                  <p class="text-gray-500 text-sm">Total Orders</p>
+                  <p class="text-2xl font-bold">29</p>
+                </div>
+                <div class="flex items-center text-red-600 text-sm">
+                  <i class="ri-arrow-down-line"></i>
+                  <span>2.1%</span>
+                </div>
+              </div>
+              <div class="h-12 mt-2" id="orders-mini-chart"></div>
+            </div>
+            <!-- Most Popular Item -->
+            <div
+              class="bg-white border border-gray-200 rounded-lg p-4 shadow-sm"
+            >
+              <div class="flex justify-between items-start">
+                <div>
+                  <p class="text-gray-500 text-sm">Most Popular</p>
+                  <p class="text-xl font-bold">Pad Thai</p>
+                </div>
+                <div class="flex items-center text-gray-600 text-sm">
+                  <span>18 orders</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Sales Breakdown -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+            <!-- Category Sales -->
+            <div>
+              <h2 class="text-lg font-bold mb-4">Sales by Category</h2>
+              <div class="h-64" id="category-chart"></div>
+            </div>
+            <!-- Top Selling Items -->
+            <div>
+              <h2 class="text-lg font-bold mb-4">Top Selling Items</h2>
+              <div class="h-64" id="top-items-chart"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        // Update current date and time
+        const dateElement = document.getElementById("current-date");
+        const timeElement = document.getElementById("current-time");
+        const updateDateTime = () => {
+          const now = new Date();
+          const options = { month: "long", day: "numeric", year: "numeric" };
+          dateElement.textContent = now.toLocaleDateString("en-US", options);
+          const timeOptions = { hour: "2-digit", minute: "2-digit", hour12: true };
+          timeElement.textContent = now.toLocaleTimeString("en-US", timeOptions);
+        };
+        updateDateTime();
+        setInterval(updateDateTime, 60000);
+      });
+      document.addEventListener("DOMContentLoaded", function () {
+        // Mini Charts
+        const revenueMiniChart = echarts.init(
+          document.getElementById("revenue-mini-chart"),
+        );
+        const revenueMiniOption = {
+          animation: false,
+          grid: {
+            left: 0,
+            right: 0,
+            top: 0,
+            bottom: 0,
+          },
+          xAxis: {
+            type: "category",
+            show: false,
+            data: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+          },
+          yAxis: {
+            type: "value",
+            show: false,
+          },
+          series: [
+            {
+              data: [820, 932, 901, 934, 1290, 1330, 1420],
+              type: "line",
+              smooth: true,
+              symbol: "none",
+              lineStyle: {
+                color: "#57B5E7",
+              },
+              areaStyle: {
+                color: {
+                  type: "linear",
+                  x: 0,
+                  y: 0,
+                  x2: 0,
+                  y2: 1,
+                  colorStops: [
+                    {
+                      offset: 0,
+                      color: "rgba(87, 181, 231, 0.2)",
+                    },
+                    {
+                      offset: 1,
+                      color: "rgba(87, 181, 231, 0.05)",
+                    },
+                  ],
+                },
+              },
+            },
+          ],
+        };
+        revenueMiniChart.setOption(revenueMiniOption);
+        const avgOrderMiniChart = echarts.init(
+          document.getElementById("avg-order-mini-chart"),
+        );
+        const avgOrderMiniOption = {
+          animation: false,
+          grid: {
+            left: 0,
+            right: 0,
+            top: 0,
+            bottom: 0,
+          },
+          xAxis: {
+            type: "category",
+            show: false,
+            data: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+          },
+          yAxis: {
+            type: "value",
+            show: false,
+          },
+          series: [
+            {
+              data: [720, 832, 791, 884, 1090, 1130, 1170],
+              type: "line",
+              smooth: true,
+              symbol: "none",
+              lineStyle: {
+                color: "#8DD3C7",
+              },
+              areaStyle: {
+                color: {
+                  type: "linear",
+                  x: 0,
+                  y: 0,
+                  x2: 0,
+                  y2: 1,
+                  colorStops: [
+                    {
+                      offset: 0,
+                      color: "rgba(141, 211, 199, 0.2)",
+                    },
+                    {
+                      offset: 1,
+                      color: "rgba(141, 211, 199, 0.05)",
+                    },
+                  ],
+                },
+              },
+            },
+          ],
+        };
+        avgOrderMiniChart.setOption(avgOrderMiniOption);
+        const ordersMiniChart = echarts.init(
+          document.getElementById("orders-mini-chart"),
+        );
+        const ordersMiniOption = {
+          animation: false,
+          grid: {
+            left: 0,
+            right: 0,
+            top: 0,
+            bottom: 0,
+          },
+          xAxis: {
+            type: "category",
+            show: false,
+            data: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+          },
+          yAxis: {
+            type: "value",
+            show: false,
+          },
+          series: [
+            {
+              data: [32, 28, 31, 30, 25, 29, 29],
+              type: "line",
+              smooth: true,
+              symbol: "none",
+              lineStyle: {
+                color: "#FBBF72",
+              },
+              areaStyle: {
+                color: {
+                  type: "linear",
+                  x: 0,
+                  y: 0,
+                  x2: 0,
+                  y2: 1,
+                  colorStops: [
+                    {
+                      offset: 0,
+                      color: "rgba(251, 191, 114, 0.2)",
+                    },
+                    {
+                      offset: 1,
+                      color: "rgba(251, 191, 114, 0.05)",
+                    },
+                  ],
+                },
+              },
+            },
+          ],
+        };
+        ordersMiniChart.setOption(ordersMiniOption);
+      });
+      document.addEventListener("DOMContentLoaded", function () {
+        // Category Chart
+        const categoryChart = echarts.init(document.getElementById("category-chart"));
+        const categoryOption = {
+          animation: false,
+          tooltip: {
+            trigger: "item",
+            formatter: "{b}: {c} (₱{d}%)",
+            backgroundColor: "rgba(255, 255, 255, 0.9)",
+            borderColor: "#e5e7eb",
+            textStyle: {
+              color: "#1f2937",
+            },
+          },
+          legend: {
+            orient: "vertical",
+            right: 10,
+            top: "center",
+            data: ["Main Course", "Appetizer", "Dessert", "Beverage", "Side Dish"],
+          },
+          series: [
+            {
+              type: "pie",
+              radius: ["40%", "70%"],
+              center: ["40%", "50%"],
+              avoidLabelOverlap: false,
+              itemStyle: {
+                borderRadius: 8,
+                borderColor: "#fff",
+                borderWidth: 2,
+              },
+              label: {
+                show: false,
+              },
+              emphasis: {
+                label: {
+                  show: true,
+                  fontSize: "14",
+                  fontWeight: "bold",
+                },
+              },
+              labelLine: {
+                show: false,
+              },
+              data: [
+                {
+                  value: 12080,
+                  name: "Main Course",
+                  itemStyle: { color: "#57B5E7" },
+                },
+                { value: 5380, name: "Appetizer", itemStyle: { color: "#8DD3C7" } },
+                { value: 2640, name: "Dessert", itemStyle: { color: "#FBBF72" } },
+                { value: 3300, name: "Beverage", itemStyle: { color: "#FC8D62" } },
+                { value: 1456, name: "Side Dish", itemStyle: { color: "#E5E7EB" } },
+              ],
+            },
+          ],
+        };
+        categoryChart.setOption(categoryOption);
+        // Top Items Chart
+        const topItemsChart = echarts.init(
+          document.getElementById("top-items-chart"),
+        );
+        const topItemsOption = {
+          animation: false,
+          tooltip: {
+            trigger: "axis",
+            axisPointer: {
+              type: "shadow",
+            },
+            backgroundColor: "rgba(255, 255, 255, 0.9)",
+            borderColor: "#e5e7eb",
+            textStyle: {
+              color: "#1f2937",
+            },
+          },
+          grid: {
+            left: "3%",
+            right: "4%",
+            bottom: "3%",
+            containLabel: true,
+          },
+          xAxis: {
+            type: "value",
+            axisLabel: {
+              formatter: "₱{value}",
+            },
+          },
+          yAxis: {
+            type: "category",
+            data: [
+              "Pad Thai",
+              "Green Curry",
+              "Thai Iced Tea",
+              "Spring Rolls",
+              "Mango Sticky Rice",
+            ],
+          },
+          series: [
+            {
+              name: "Revenue",
+              type: "bar",
+              barWidth: "60%",
+              itemStyle: {
+                color: "#57B5E7",
+                borderRadius: [0, 4, 4, 0],
+              },
+              data: [5040, 4480, 3300, 2880, 2640],
+            },
+          ],
+        };
+        topItemsChart.setOption(topItemsOption);
+      });
+      // Resize charts when window size changes
+      window.addEventListener("resize", function () {
+        const charts = document.querySelectorAll('[id$="-chart"]');
+        charts.forEach((chart) => {
+          const instance = echarts.getInstanceByDom(chart);
+          if (instance) {
+            instance.resize();
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
